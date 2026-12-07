@@ -733,4 +733,6 @@
             };
         };
     };
+
+    stylix.targets.vesktop.enable = false;
 }
