@@ -1,6 +1,9 @@
-{ ... }: {
+{ inputs, pkgs, ... }: {
     programs.vesktop = {
         enable = true;
+
+        # WARN: overriding to unstable version as release-26.05 vesktop (v1.6.5) is so old that discord refuses to launch
+        package = inputs.nixpkgs-unstable.legacyPackages.${pkgs.stdenv.hostPlatform.system}.vesktop;
 
         settings = {
             discordBranch = "stable";
